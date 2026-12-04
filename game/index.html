@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — chart the Veridia Reach</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">STARFALL <span>SURVEY</span></div>
+  <div class="figures">
+    <div class="figure"><label>FUEL</label><div class="fuel-gauge"><div id="fuel-bar"></div></div><b id="fuel-text">100 / 100</b></div>
+    <div class="figure"><label>CREDITS</label><b id="credits">0 cr</b></div>
+    <div class="figure"><label>SURVEYED</label><b id="surveyed">0 / 8</b></div>
+    <div class="figure"><label>SCORE</label><b id="score">0</b></div>
+    <div class="figure"><label>MISSION CLOCK</label><b id="clock">SOL 1 · 00:00</b></div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="map-wrap">
+    <canvas id="map" width="880" height="600"></canvas>
+    <div id="banner" class="banner" style="display:none">
+      <div id="banner-title"></div>
+      <div id="banner-sub"></div>
+    </div>
+    <div id="title-screen" class="overlay">
+      <h1>STARFALL SURVEY</h1>
+      <p class="tagline">Eight worlds. One tank of fuel. Chart the Veridia Reach.</p>
+      <p class="brief">You fly the survey skiff <b>Kestrel</b>. Every world in the Reach hides
+      something worth finding — water ice, ores, living chemistry, even a relic older
+      than the Reach itself. Burn fuel to get there, hold still to scan, and mind the
+      gauge: thrust is the only thing that spends it, and coasting is free. The derelict
+      station K-7 still holds one reserve tank for whoever docks with it.</p>
+      <ul class="controls">
+        <li><b>WASD / arrows</b> — thrust (burns fuel, drift is free)</li>
+        <li><b>E or click a world</b> — scan it when you are in range</li>
+        <li><b>Click empty space</b> — set a nav beacon and the ship flies there</li>
+        <li><b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>R</b> new survey</li>
+      </ul>
+      <p class="launch">Press <b>ENTER</b> or click to launch</p>
+    </div>
+    <div id="report-screen" class="overlay" style="display:none">
+      <h1 id="report-title">SURVEY COMPLETE</h1>
+      <p id="report-sub" class="tagline"></p>
+      <table class="report-table">
+        <thead><tr><th>World</th><th>Kind</th><th>Found</th><th>Value</th></tr></thead>
+        <tbody id="report-rows"></tbody>
+      </table>
+      <div id="report-score" class="report-score"></div>
+      <p class="launch">Press <b>R</b> to fly a new survey</p>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section id="planet-panel" class="panel">
+      <h2 id="planet-name">—</h2>
+      <p id="planet-info">Fly toward a world to scan it.</p>
+      <p id="scan-hint" class="hint"></p>
+    </section>
+    <section class="panel log-panel">
+      <h2>MISSION LOG</h2>
+      <ol id="log-list"></ol>
+    </section>
+    <section class="panel">
+      <h2>HOW TO FLY</h2>
+      <p class="howto">Thrust burns fuel; coasting costs nothing, so burn, then drift.
+      Scan range is shown by the beam. Rich worlds sit far out — the fuel they cost is
+      the price of the credits they pay. Dock at Derelict K-7 once for +50 fuel.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="bottombar">
+  <span>WASD / arrows — thrust</span><span>E / click world — scan</span>
+  <span>Click space — nav beacon</span><span>P — pause</span><span>M — mute</span>
+  <span class="right">Survey skiff Kestrel · Veridia Reach · seed 20261204</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* Starfall Survey — the bridge of the Kestrel: dark panels, amber trim, and
+   figures big enough to read at a glance. System fonts only; nothing loads
+   from the network. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #04060f;
+  color: #dfe8f5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, #0b1226, #070d1d);
+  border-bottom: 1px solid #22345c;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #fff;
+  white-space: nowrap;
+}
+.brand span { color: #ffb347; }
+.figures { display: flex; gap: 26px; margin-left: auto; }
+.figure { display: flex; flex-direction: column; gap: 2px; min-width: 86px; }
+.figure label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8fa8cc;
+  font-weight: 700;
+}
+.figure b { font-size: 17px; color: #fff; font-variant-numeric: tabular-nums; }
+.fuel-gauge {
+  width: 130px;
+  height: 10px;
+  background: #16233a;
+  border: 1px solid #2c4266;
+  border-radius: 5px;
+  overflow: hidden;
+}
+#fuel-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #37c978, #7ff0a0);
+  transition: width 0.2s linear;
+}
+#fuel-bar.low { background: linear-gradient(90deg, #e0533d, #ff9a3d); }
+.layout {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  min-height: 0;
+}
+.map-wrap { position: relative; flex: 0 0 auto; }
+#map {
+  display: block;
+  width: 880px;
+  height: 600px;
+  background: #04060f;
+  border: 1px solid #22345c;
+  border-radius: 6px;
+}
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  transform: translateX(-50%);
+  text-align: center;
+  background: rgba(6, 18, 34, 0.88);
+  border: 1px solid #7ff0e0;
+  border-radius: 6px;
+  padding: 10px 22px;
+  box-shadow: 0 0 24px rgba(127, 240, 224, 0.25);
+}
+#banner-title { font-size: 19px; font-weight: 800; letter-spacing: 2px; color: #7ff0e0; }
+#banner-sub { font-size: 13px; color: #cfe8ff; margin-top: 2px; }
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 70px;
+  background: rgba(3, 6, 15, 0.82);
+  border-radius: 6px;
+}
+.overlay h1 {
+  font-size: 44px;
+  letter-spacing: 6px;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255, 179, 71, 0.6);
+}
+.overlay h1 span { color: #ffb347; }
+.tagline { font-size: 17px; color: #ffb347; margin: 10px 0 16px; font-weight: 600; }
+.brief { font-size: 15px; line-height: 1.55; color: #c9d8ef; max-width: 640px; }
+.controls {
+  list-style: none;
+  margin: 18px 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #dfe8f5;
+  text-align: left;
+}
+.controls b { color: #7fd8ff; }
+.launch { font-size: 16px; color: #fff; margin-top: 8px; }
+.launch b { color: #7ff0a0; }
+.side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.panel {
+  background: #0a1122;
+  border: 1px solid #22345c;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.panel h2 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #8fa8cc;
+  margin-bottom: 6px;
+}
+#planet-name { font-size: 20px; color: #fff; letter-spacing: 1px; }
+#planet-info { font-size: 13px; color: #c9d8ef; margin-top: 3px; }
+#scan-hint { font-size: 13px; color: #7ff0e0; margin-top: 6px; font-weight: 600; }
+#planet-panel.in-range { border-color: #7ff0e0; box-shadow: 0 0 16px rgba(127, 240, 224, 0.18); }
+.log-panel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#log-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+#log-list li { padding: 5px 0; border-bottom: 1px solid #152238; color: #c9d8ef; }
+#log-list li.log-find { color: #9df0c0; }
+#log-list li.log-good { color: #9fd8ff; }
+#log-list li.log-warn { color: #ffb08a; font-weight: 600; }
+.howto { font-size: 13px; line-height: 1.55; color: #c9d8ef; }
+.report-table {
+  width: 100%;
+  max-width: 620px;
+  border-collapse: collapse;
+  margin: 8px 0 14px;
+  font-size: 14px;
+}
+.report-table th, .report-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #22345c;
+  text-align: left;
+}
+.report-table th { color: #8fa8cc; font-size: 11px; letter-spacing: 2px; }
+.report-table td:last-child { text-align: right; color: #7ff0a0; }
+.report-score {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #c9d8ef;
+  text-align: left;
+}
+.report-score b { color: #fff; }
+.report-score .total { font-size: 21px; color: #ffb347; margin-top: 4px; }
+.bottombar {
+  display: flex;
+  gap: 22px;
+  padding: 8px 18px;
+  background: #070d1d;
+  border-top: 1px solid #22345c;
+  font-size: 12px;
+  color: #8fa8cc;
+}
+.bottombar .right { margin-left: auto; }
